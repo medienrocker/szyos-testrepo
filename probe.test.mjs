@@ -9,9 +9,9 @@ test("PROBE.md enthält nur Zeilen „Realprobe JJJJ-MM-TT“", () => {
   for (const line of lines) assert.match(line, /^Realprobe \d{4}-\d{2}-\d{2}$/);
 });
 
-test("PROBE.md endet mit „Realprobe 2026-12-07“", () => {
+test("PROBE.md endet mit „Realprobe 2026-12-14“", () => {
   const lines = readFileSync("PROBE.md", "utf8").split(/\r?\n/).filter(Boolean);
-  assert.equal(lines.at(-1), "Realprobe 2026-12-07");
+  assert.equal(lines.at(-1), "Realprobe 2026-12-14");
 });
 
 test("PROBE.md behält die erste Zeile „Realprobe 2026-10-24“ und die Zeile „Realprobe 2026-11-30“ vor der neuen Zeile", () => {
@@ -19,7 +19,7 @@ test("PROBE.md behält die erste Zeile „Realprobe 2026-10-24“ und die Zeile 
   assert.equal(lines[0], "Realprobe 2026-10-24");
 });
 
-test("PROBE.md behält die Zeile „Realprobe 2026-11-30“ unmittelbar vor der neuen Zeile", () => {
+test("PROBE.md behält die Zeile „Realprobe 2026-12-07“ unmittelbar vor der neuen Zeile", () => {
   const lines = readFileSync("PROBE.md", "utf8").split(/\r?\n/).filter(Boolean);
-  assert.equal(lines.at(-2), "Realprobe 2026-11-30");
+  assert.equal(lines.at(-2), "Realprobe 2026-12-07");
 });
